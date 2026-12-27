@@ -1,0 +1,24 @@
+name: silent-green
+description: Fails the job when Claude Code ended green but did not deliver the work
+author: Md Nazmul Islam Khan
+branding:
+  icon: eye
+  color: green
+inputs:
+  execution-file:
+    description: The execution_file output of the claude-code-action step
+    required: true
+  expect:
+    description: >-
+      Tool calls of which at least one must succeed, one per line. Same syntax as
+      --allowedTools, or the word comment for any GitHub comment or review.
+    default: ""
+  max-denials:
+    description: Fail when more tool calls than this were denied. Empty means never.
+    default: ""
+  require-run:
+    description: Fail, not warn, when the Claude step left no execution file
+    default: "false"
+runs:
+  using: node24
+  main: src/action.mjs

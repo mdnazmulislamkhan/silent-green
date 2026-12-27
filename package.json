@@ -1,0 +1,14 @@
+{
+  "name": "silent-green",
+  "version": "1.0.0",
+  "description": "Fails a CI job when Claude Code ended green but did not deliver the work",
+  "type": "module",
+  "bin": { "silent-green": "bin/silent-green.mjs" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "repository": { "type": "git", "url": "git+https://github.com/mdnazmulislamkhan/silent-green.git" },
+  "keywords": ["claude-code", "github-actions", "ci", "code-review", "ai-agents"],
+  "author": "Md Nazmul Islam Khan",
+  "license": "MIT"
+}
