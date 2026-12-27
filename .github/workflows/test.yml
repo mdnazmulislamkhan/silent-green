@@ -1,0 +1,37 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          echo '[{"type":"assistant","message":{"content":[{"type":"tool_use","id":"1","name":"Write","input":{}}]}},
+          {"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"1"}]}},
+          {"type":"result","subtype":"success","is_error":false,"num_turns":2,"result":"Done."}]' > run.json
+      - uses: ./
+        with:
+          execution-file: run.json
+          expect: Write
+      - id: undelivered
+        continue-on-error: true
+        uses: ./
+        with:
+          execution-file: run.json
+          expect: comment
+      - if: steps.undelivered.outcome != 'failure'
+        run: exit 1
